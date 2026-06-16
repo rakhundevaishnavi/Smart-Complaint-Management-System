@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+{% block page_id %}submit{% endblock %}
+{% block title %}Submit Complaint{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="section-kicker">Student desk</p>
+    <h1>Register a Complaint</h1>
+  </div>
+  <a href="/student/dashboard" class="btn btn-outline-secondary">My Complaints</a>
+</section>
+
+<section class="creative-hero app-card mb-4">
+  <div class="creative-copy">
+    <p class="section-kicker mb-2">Interactive Filing</p>
+    <h2 data-live-greeting>Tell us what went wrong</h2>
+    <p class="text-muted mb-0">Your complaint is auto-categorized, prioritized, and tracked from pending to resolved.</p>
+  </div>
+  <div class="journey-lane" aria-label="Complaint journey">
+    <div class="journey-step is-active">
+      <span>1</span>
+      <small>Submit</small>
+    </div>
+    <div class="journey-step">
+      <span>2</span>
+      <small>Review</small>
+    </div>
+    <div class="journey-step">
+      <span>3</span>
+      <small>Resolve</small>
+    </div>
+  </div>
+</section>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card app-card mb-4 submit-card">
+      <div class="card-header">
+        <h3 class="card-title mb-0">Submit Complaint</h3>
+        <span class="live-pill">Live check</span>
+      </div>
+      <div class="card-body">
+        <div id="alertPlaceholder"></div>
+        <form id="complaintForm" enctype="multipart/form-data" novalidate>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="complainantName" class="form-label">Full Name</label>
+              <input type="text" id="complainantName" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="contactEmail" class="form-label">Contact Email</label>
+              <input type="email" id="contactEmail" class="form-control" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input type="tel" id="phone" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="location" class="form-label">Location</label>
+              <input type="text" id="location" class="form-control" placeholder="Hostel, room, block or department" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" id="title" class="form-control" required maxlength="90">
+          </div>
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea id="description" class="form-control" rows="5" required></textarea>
+            <div class="form-hint"><span id="descriptionCount">0</span> characters</div>
+          </div>
+          <div class="mb-3">
+            <label for="image" class="form-label">Attach Image (optional)</label>
+            <div class="upload-zone">
+              <input type="file" id="image" class="form-control" accept="image/*">
+              <div class="upload-zone-text">
+                <strong>Drop image or choose file</strong>
+                <p class="mb-0">PNG, JPG, JPEG, GIF</p>
+              </div>
+            </div>
+            <div class="form-hint">Upload a clear photo or screenshot to help the assigned department respond faster.</div>
+            <div id="imagePreviewWrapper" class="upload-preview d-none" aria-live="polite">
+              <img id="imagePreview" alt="Selected complaint image preview">
+              <div class="upload-preview-meta">
+                <strong id="imagePreviewName"></strong>
+                <small class="text-muted">Preview of selected image</small>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Complaint</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card app-card mb-4 preview-card">
+      <div class="card-header">
+        <h5 class="card-title mb-0">Complaint Preview</h5>
+      </div>
+      <div class="card-body">
+        <div class="preview-stack">
+          <span class="preview-label">Predicted Category</span>
+          <strong id="previewCategory">general</strong>
+        </div>
+        <div class="preview-stack">
+          <span class="preview-label">Predicted Priority</span>
+          <strong id="previewPriority" class="priority-dot priority-low">low</strong>
+        </div>
+        <div class="preview-stack">
+          <span class="preview-label">Title</span>
+          <p id="previewTitle" class="mb-0">Start typing your complaint title.</p>
+        </div>
+        <div class="keyword-cloud" aria-label="Helpful words">
+          <button type="button" data-keyword="urgent">urgent</button>
+          <button type="button" data-keyword="wifi">wifi</button>
+          <button type="button" data-keyword="mess food">mess food</button>
+          <button type="button" data-keyword="electricity">electricity</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="student-pulse app-card mb-4">
+  <div>
+    <p class="section-kicker">Complaint tracking</p>
+    <h2>View submitted complaints and track status in real time.</h2>
+  </div>
+  <div class="pulse-meter" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</section>
+
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card app-card metric-card metric-total mb-3">
+      <div class="card-body">
+        <div class="metric-icon">#</div>
+        <h5 class="card-title">My Complaints</h5>
+        <p class="fs-3 mb-0" id="totalCount">0</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card app-card metric-card metric-pending mb-3">
+      <div class="card-body">
+        <div class="metric-icon">!</div>
+        <h5 class="card-title">Pending</h5>
+        <p class="fs-3 mb-0" id="pendingCount">0</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card app-card metric-card metric-progress mb-3">
+      <div class="card-body">
+        <div class="metric-icon">~</div>
+        <h5 class="card-title">In Progress</h5>
+        <p class="fs-3 mb-0" id="inProgressCount">0</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card app-card metric-card metric-resolved mb-3">
+      <div class="card-body">
+        <div class="metric-icon">OK</div>
+        <h5 class="card-title">Resolved</h5>
+        <p class="fs-3 mb-0" id="resolvedCount">0</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card app-card">
+  <div class="card-header queue-header">
+    <h5 class="mb-0">Submitted Complaints</h5>
+    <input type="search" id="studentSearch" class="form-control table-search" placeholder="Search submitted complaints">
+  </div>
+  <div class="card-body">
+    <p class="text-muted mb-3 student-table-hint">Statuses include pending, in progress, and resolved.</p>
+    <div class="btn-toolbar gap-2 mb-3" id="quickFilters" role="toolbar" aria-label="Complaint filters">
+      <div class="btn-group btn-group-sm" role="group" aria-label="All and status filters">
+        <button type="button" class="btn btn-primary quick-filter-btn active" data-filter-type="all" data-filter-value="all">All</button>
+        <button type="button" class="btn btn-outline-primary quick-filter-btn" data-filter-type="status" data-filter-value="pending">Pending</button>
+        <button type="button" class="btn btn-outline-primary quick-filter-btn" data-filter-type="status" data-filter-value="in_progress">In Progress</button>
+        <button type="button" class="btn btn-outline-primary quick-filter-btn" data-filter-type="status" data-filter-value="resolved">Resolved</button>
+      </div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Priority filters">
+        <button type="button" class="btn btn-outline-danger quick-filter-btn" data-filter-type="priority" data-filter-value="high">High</button>
+        <button type="button" class="btn btn-outline-warning quick-filter-btn" data-filter-type="priority" data-filter-value="medium">Medium</button>
+        <button type="button" class="btn btn-outline-secondary quick-filter-btn" data-filter-type="priority" data-filter-value="low">Low</button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle student-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Location</th>
+            <th>Assigned Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Image</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody id="complaintTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="imageLightboxModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content bg-dark border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title text-white">Complaint Attachment</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center pt-0">
+        <img id="lightboxImage" src="" class="img-fluid rounded" alt="Complaint proof image">
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/student.js"></script>
+{% endblock %}

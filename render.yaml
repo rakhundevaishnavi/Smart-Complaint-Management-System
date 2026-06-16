@@ -1,0 +1,29 @@
+preview_env_file: .env.render
+routes:
+  - path: /*
+    service: app
+services:
+  - type: web
+    name: app
+    environment: python
+    pythonVersion: 3.11
+    startCommand: gunicorn app:app
+    buildCommand: pip install -r requirements.txt && python app.py init-db || true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/app.db
+      - key: UPLOAD_FOLDER
+        value: /var/data/uploads
+      - key: EMAIL_ENABLED
+        value: false
+      - key: SMS_ENABLED
+        value: false
+      - fromGroup: app
+databases:
+  - name: complaints-db
+    plan: free
+    region: oregon

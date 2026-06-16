@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block page_id %}dashboard{% endblock %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="section-kicker">Admin dashboard</p>
+    <h1>Complaint Command Center</h1>
+  </div>
+  <a href="/admin/complaints" class="btn btn-primary">Manage Queue</a>
+</section>
+
+<section class="command-ribbon app-card mb-4">
+  <div>
+    <span class="signal-dot"></span>
+    <strong>Live operations board</strong>
+    <p class="mb-0 text-muted">Counts animate as the complaint queue changes.</p>
+  </div>
+  <div class="ribbon-actions">
+    <a href="/admin/complaints?status=pending" class="btn btn-outline-secondary btn-sm">Pending</a>
+    <a href="/admin/complaints?priority=high" class="btn btn-outline-secondary btn-sm">High Priority</a>
+  </div>
+</section>
+
+<section class="status-strip app-card" aria-label="Complaint status distribution">
+  <div class="status-track">
+    <span id="pendingBar" class="status-bar status-pending"></span>
+    <span id="progressBar" class="status-bar status-progress"></span>
+    <span id="resolvedBar" class="status-bar status-resolved"></span>
+  </div>
+  <div class="status-labels">
+    <span>Pending</span>
+    <span>In progress</span>
+    <span>Resolved</span>
+  </div>
+</section>
+
+<div class="row g-3 dashboard-grid">
+  <div class="col-md-3">
+    <div class="card app-card metric-card metric-total">
+      <div class="card-body">
+        <div class="metric-icon">#</div>
+        <h6 class="card-title">Total Complaints</h6>
+        <p class="fs-3 mb-0" id="adminTotalCount">0</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card app-card metric-card metric-pending">
+      <div class="card-body">
+        <div class="metric-icon">!</div>
+        <h6 class="card-title">Pending</h6>
+        <p class="fs-3 mb-0" id="adminPendingCount">0</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card app-card metric-card metric-progress">
+      <div class="card-body">
+        <div class="metric-icon">~</div>
+        <h6 class="card-title">In Progress</h6>
+        <p class="fs-3 mb-0" id="adminInProgressCount">0</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card app-card metric-card metric-resolved">
+      <div class="card-body">
+        <div class="metric-icon">OK</div>
+        <h6 class="card-title">Resolved</h6>
+        <p class="fs-3 mb-0" id="adminResolvedCount">0</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mt-1">
+  <div class="col-md-4">
+    <div class="card app-card insight-card">
+      <div class="card-body">
+        <h6 class="card-title">Most Active Category</h6>
+        <p id="categorySummary" class="mb-0">Loading...</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card app-card insight-card">
+      <div class="card-body">
+        <h6 class="card-title">Top Priority</h6>
+        <p id="prioritySummary" class="mb-0">Loading...</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card app-card insight-card action-card">
+      <div class="card-body">
+        <h6 class="card-title">Quick Actions</h6>
+        <p class="text-muted small">Jump into filtered complaints and update status as work moves.</p>
+        <a href="/admin/complaints" class="btn btn-primary btn-sm">Open Complaint Queue</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card app-card mt-4">
+  <div class="card-header queue-header">
+    <h5 class="mb-0">Recent Student Complaints</h5>
+    <span class="queue-count" id="recentCount">Loading</span>
+  </div>
+  <div class="card-body">
+    <p class="text-muted mb-3">New complaints submitted by students appear here automatically.</p>
+    <div class="table-responsive">
+      <table class="table app-table align-middle">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Student</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody id="recentComplaintTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/admin.js"></script>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block page_id %}complaints{% endblock %}
+{% block title %}Manage Complaints{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="section-kicker">Queue management</p>
+    <h1>Manage Complaints</h1>
+  </div>
+  <button type="button" id="refreshQueueButton" class="btn btn-outline-secondary">Refresh</button>
+</section>
+
+<div class="card app-card mb-4">
+  <div class="card-body">
+    <form id="filterForm" class="row g-3 align-items-end">
+      <div class="col-md-12">
+        <label class="form-label">Search</label>
+        <input type="search" id="queueSearch" class="form-control" placeholder="Search title, contact, location, category">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Category</label>
+        <select id="filterCategory" class="form-select">
+          <option value="">All</option>
+          <option value="mess department">Mess Department</option>
+          <option value="it department">IT Department</option>
+          <option value="maintenance">Maintenance</option>
+          <option value="academic">Academic</option>
+          <option value="facility">Facility</option>
+          <option value="general">General</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Status</label>
+        <select id="filterStatus" class="form-select">
+          <option value="">All</option>
+          <option value="pending">Pending</option>
+          <option value="in_progress">In Progress</option>
+          <option value="resolved">Resolved</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Priority</label>
+        <select id="filterPriority" class="form-select">
+          <option value="">All</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+      <div class="col-12 text-end">
+        <button type="button" id="clearFiltersButton" class="btn btn-outline-secondary">Clear</button>
+        <button type="button" id="filterButton" class="btn btn-primary">Apply Filters</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card app-card mb-4">
+  <div class="card-header queue-header">
+    <h5 class="mb-0">Complaint Queue</h5>
+    <span class="queue-count" id="queueCount">Loading</span>
+  </div>
+  <div class="card-body">
+    <div id="alertPlaceholder"></div>
+    <div class="table-responsive">
+      <table class="table app-table align-middle">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Contact</th>
+            <th>Title</th>
+            <th>Location</th>
+            <th>Department</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Status Update</th>
+          </tr>
+        </thead>
+        <tbody id="manageTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/admin.js"></script>
+{% endblock %}

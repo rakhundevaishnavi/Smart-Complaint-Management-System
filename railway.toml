@@ -1,0 +1,23 @@
+version: 5
+services:
+  - type: web
+    name: complaint-system
+    runtime: python
+    pythonVersion: "3.11"
+    buildCommand: pip install -r requirements.txt && python app.py init-db || true
+    startCommand: gunicorn app:app
+    envs:
+      - key: FLASK_SECRET_KEY
+        scope: SERVICE
+      - key: DATABASE_PATH
+        value: /var/data/app.db
+      - key: UPLOAD_FOLDER
+        value: /var/data/uploads
+      - key: EMAIL_ENABLED
+        value: false
+      - key: SMS_ENABLED
+        value: false
+    volumes:
+      - name: app-data
+        path: /var/data
+plugins: []

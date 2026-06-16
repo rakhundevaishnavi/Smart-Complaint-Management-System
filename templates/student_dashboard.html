@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block page_id %}student-dashboard{% endblock %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="section-kicker">Student dashboard</p>
+    <h1>Welcome, Student</h1>
+  </div>
+  <a href="/student/complaint" class="btn btn-primary">File Complaint</a>
+</section>
+
+<section class="command-ribbon app-card mb-4">
+  <div>
+    <span class="signal-dot"></span>
+    <strong>Complaint Filing</strong>
+    <p class="mb-0 text-muted">Use the Submit Complaint page to register a new complaint.</p>
+  </div>
+  <div class="ribbon-actions">
+    <a href="/student/complaint" class="btn btn-outline-secondary btn-sm">Open Submit Page</a>
+  </div>
+</section>
+
+<section class="student-pulse app-card mb-4">
+  <div>
+    <p class="section-kicker">Quick action</p>
+    <h2>Click File Complaint to submit your issue.</h2>
+  </div>
+  <div class="pulse-meter" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/student.js"></script>
+{% endblock %}
